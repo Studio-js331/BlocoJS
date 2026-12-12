@@ -15,7 +15,7 @@ import (
 	"github.com/lxn/win"
 )
 
-const appVersion = "3.0"
+const appVersion = "4.0"
 
 type Item struct {
 	Text string `json:"text"`
@@ -60,11 +60,15 @@ func configDir() string {
 }
 
 type settings struct {
-	AutoUpdate bool `json:"autoUpdate"`
+	AutoUpdate  bool   `json:"autoUpdate"`
+	VoiceName   string `json:"voiceName,omitempty"`
+	VoiceRate   int    `json:"voiceRate"`
+	VoicePitch  int    `json:"voicePitch"`
+	VoiceVolume int    `json:"voiceVolume"`
 }
 
 func loadSettings() settings {
-	s := settings{AutoUpdate: true}
+	s := settings{AutoUpdate: true, VoiceVolume: 100}
 	data, err := os.ReadFile(filepath.Join(configDir(), "config.json"))
 	if err == nil {
 		_ = json.Unmarshal(data, &s)
@@ -159,6 +163,8 @@ func main() {
 			app.openSelected()
 		case walk.KeyDelete:
 			app.deleteSelected()
+		case walk.KeyF9:
+			app.openSelectedVoz()
 		}
 	})
 	app.listBox = listBox
@@ -567,6 +573,31 @@ func (app *App) editNote(n *Note) {
 	} else {
 		trashBtn.SetText("&Lixeira")
 	}
+	vozBtn, _ := walk.NewPushButton(optRow)
+	vozBtn.SetText("Ler em vo&z")
+	_ = vozBtn.Accessibility().SetName("Ler em voz alta e salvar áudio")
+	vozBtn.Clicked().Attach(func() {
+		// Lê direto dos campos, para valer o que ainda não foi salvo.
+		text := ""
+		if n.IsList {
+			var parts []string
+			for _, r := range rows {
+				itemText := strings.TrimSpace(r.edit.Text())
+				if itemText == "" {
+					continue
+				}
+				if r.check.CheckState() == walk.CheckChecked {
+					parts = append(parts, itemText+", feito")
+				} else {
+					parts = append(parts, itemText)
+				}
+			}
+			text = strings.Join(parts, ". ")
+		} else {
+			text = strings.ReplaceAll(textEdit.Text(), "\r\n", "\n")
+		}
+		app.openVoz(dlg, text, strings.TrimSpace(titleEdit.Text()))
+	})
 	closeBtn, _ := walk.NewPushButton(optRow)
 	closeBtn.SetText("&Fechar")
 	_ = dlg.SetDefaultButton(closeBtn)
@@ -619,6 +650,28 @@ func (app *App) editNote(n *Note) {
 	dlg.Run()
 	app.refreshList()
 	_ = app.listBox.SetFocus()
+}
+
+// openSelectedVoz abre a janela Voz com o texto da nota selecionada.
+func (app *App) openSelectedVoz() {
+	n := app.selected()
+	if n == nil {
+		app.openVoz(app.mw, "", "")
+		return
+	}
+	text := n.Text
+	if n.IsList {
+		var parts []string
+		for _, item := range n.Items {
+			if item.Done {
+				parts = append(parts, item.Text+", feito")
+			} else {
+				parts = append(parts, item.Text)
+			}
+		}
+		text = strings.Join(parts, ". ")
+	}
+	app.openVoz(app.mw, text, n.Title)
 }
 
 // ---------- importar / exportar ----------
@@ -744,6 +797,9 @@ func (app *App) buildMenu() {
 	app.addAction(noteMenu, "&Abrir nota\tEnter",
 		walk.Shortcut{Key: walk.KeyReturn},
 		func() { app.openSelected() })
+	app.addAction(noteMenu, "Ler em &voz...\tCtrl+Shift+V",
+		walk.Shortcut{Modifiers: walk.ModControl | walk.ModShift, Key: walk.KeyV},
+		func() { app.openSelectedVoz() })
 	app.addAction(noteMenu, "&Fixar ou desfixar\tCtrl+Alt+F",
 		walk.Shortcut{Modifiers: walk.ModControl | walk.ModAlt, Key: walk.KeyF},
 		func() { app.togglePin() })
@@ -809,6 +865,7 @@ func (app *App) showShortcuts() {
 		"Ctrl+1 — tela de notas\n" +
 		"Ctrl+2 — tela de arquivadas\n" +
 		"Ctrl+3 — tela da lixeira\n" +
+		"Ctrl+Shift+V ou F9 — ler a nota em voz alta e salvar em áudio (MP3, WAV ou OGG)\n" +
 		"Ctrl+O — importar nota ou backup\n" +
 		"Ctrl+E — exportar backup\n" +
 		"Alt+R — menu Arquivo\n" +
@@ -817,6 +874,9 @@ func (app *App) showShortcuts() {
 		"Alt+A — menu Ajuda (inclui verificar atualizações)\n" +
 		"F1 — esta lista de atalhos\n\n" +
 		"Na lista de tarefas, Enter num item cria o próximo item.\n" +
+		"Na janela Voz, o Tab passa pelo texto, pela lista de vozes do Windows,\n" +
+		"pela velocidade, pela tonalidade, pelo volume e pelos botões\n" +
+		"Falar, Pausar, Parar e Salvar áudio.\n" +
 		"As notas salvam sozinhas, sem precisar apertar nada."
 
 	dlg, _ := walk.NewDialogWithFixedSize(app.mw)
@@ -836,4 +896,3 @@ func (app *App) showShortcuts() {
 	_ = te.SetFocus()
 	dlg.Run()
 }
-

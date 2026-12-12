@@ -1,13 +1,13 @@
 {
   "FixedFileInfo": {
     "FileVersion": {
-      "Major": 3,
+      "Major": 4,
       "Minor": 0,
       "Patch": 0,
       "Build": 0
     },
     "ProductVersion": {
-      "Major": 3,
+      "Major": 4,
       "Minor": 0,
       "Patch": 0,
       "Build": 0
@@ -17,14 +17,14 @@
     "Comments": "",
     "CompanyName": "Studio JS",
     "FileDescription": "BlocoJS - programa de notas acessivel",
-    "FileVersion": "3.0.0.0",
+    "FileVersion": "4.0.0.0",
     "InternalName": "BlocoJS",
     "LegalCopyright": "Juliano Santos",
     "LegalTrademarks": "",
     "OriginalFilename": "BlocoJS.exe",
     "PrivateBuild": "",
     "ProductName": "BlocoJS",
-    "ProductVersion": "3.0.0.0",
+    "ProductVersion": "4.0.0.0",
     "SpecialBuild": ""
   },
   "VarFileInfo": {
