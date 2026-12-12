@@ -1,7 +1,7 @@
 # BlocoJS
 
-Bloco de notas charmoso, estilo Google Keep, feito para usar **só com o
-teclado e leitor de tela** (NVDA, JAWS). Programa para Windows, em português.
+Programa de notas acessível para Windows, feito para usar **só com o
+teclado e leitor de tela** (NVDA, JAWS). Interface em português.
 
 Criado por Juliano Santos (Studio JS).
 
@@ -12,8 +12,15 @@ Criado por Juliano Santos (Studio JS).
 - Pesquisa rápida nas notas (ignora acentos)
 - Salvamento automático — não precisa apertar nada
 - Importar nota `.txt`/`.md` e exportar/importar backup `.json`
-- Atualização automática pelo GitHub, igual ao NVDA:
+- Atualização automática pelo GitHub:
   menu **Ajuda → Verificar atualizações** (e ele também verifica sozinho ao abrir)
+
+## Como instalar
+
+Baixe o **BlocoJS-Setup.exe** na página de versões (Releases) aqui do
+GitHub e execute. A instalação é só para o seu usuário e não precisa de
+senha de administrador. O instalador pode ser usado todo pelo teclado:
+Tab para navegar e Alt+A para Avançar.
 
 ## Atalhos do teclado
 

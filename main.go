@@ -1,4 +1,4 @@
-// BlocoJS - bloco de notas charmoso, estilo Google Keep, acessível.
+// BlocoJS - programa de notas acessível, por Juliano Santos (Studio JS).
 // Feito para o Juliano: tudo pelo teclado, com leitor de tela.
 package main
 
@@ -15,7 +15,7 @@ import (
 	"github.com/lxn/win"
 )
 
-const appVersion = "2.0"
+const appVersion = "3.0"
 
 type Item struct {
 	Text string `json:"text"`
@@ -199,10 +199,13 @@ func (app *App) loadNotes() {
 	if len(app.notes) == 0 {
 		now := time.Now()
 		app.notes = []*Note{
-			{ID: newID(), Title: "Bem-vindo ao BlocoJS!",
-				Text: "Suas notas ficam guardadas aqui, como no Google Keep.\n\n" +
+			{ID: newID(), Title: "Bem-vindo ao BlocoJS",
+				Text: "Aqui você guarda suas notas, listas de tarefas e ideias. " +
+					"Tudo fica salvo automaticamente neste computador.\n\n" +
 					"Ctrl+N cria uma nota nova e Ctrl+Alt+N cria uma lista de tarefas.\n" +
-					"Enter abre a nota selecionada e F1 mostra todos os atalhos.",
+					"Cada nota pode ter uma cor, ser fixada no topo ou arquivada.\n" +
+					"Ctrl+F pesquisa nas notas, Enter abre a nota selecionada " +
+					"e F1 mostra todos os atalhos.",
 				Color: 1, Pinned: true, Updated: now},
 			{ID: newID(), Title: "Lista de exemplo", IsList: true, Color: 2,
 				Items: []Item{
@@ -786,7 +789,7 @@ func (app *App) buildMenu() {
 	app.addAction(helpMenu, "&Sobre o BlocoJS", walk.Shortcut{},
 		func() {
 			walk.MsgBox(app.mw, "Sobre o BlocoJS",
-				"BlocoJS "+appVersion+"\n\nBloco de notas charmoso, estilo Google Keep, "+
+				"BlocoJS "+appVersion+"\n\nPrograma de notas acessível, por Juliano Santos (Studio JS), "+
 					"feito para usar só com o teclado e leitor de tela.\n\n"+
 					"Suas notas ficam salvas automaticamente neste computador.",
 				walk.MsgBoxOK|walk.MsgBoxIconInformation)
