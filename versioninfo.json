@@ -1,0 +1,38 @@
+{
+  "FixedFileInfo": {
+    "FileVersion": {
+      "Major": 2,
+      "Minor": 0,
+      "Patch": 0,
+      "Build": 0
+    },
+    "ProductVersion": {
+      "Major": 2,
+      "Minor": 0,
+      "Patch": 0,
+      "Build": 0
+    }
+  },
+  "StringFileInfo": {
+    "Comments": "",
+    "CompanyName": "Studio JS",
+    "FileDescription": "BlocoJS - bloco de notas acessivel",
+    "FileVersion": "2.0.0.0",
+    "InternalName": "BlocoJS",
+    "LegalCopyright": "Juliano Santos",
+    "LegalTrademarks": "",
+    "OriginalFilename": "BlocoJS.exe",
+    "PrivateBuild": "",
+    "ProductName": "BlocoJS",
+    "ProductVersion": "2.0.0.0",
+    "SpecialBuild": ""
+  },
+  "VarFileInfo": {
+    "Translation": {
+      "Lang": 1046,
+      "Charset": 1200
+    }
+  },
+  "IconPath": "icon.ico",
+  "ManifestPath": "app.manifest"
+}
